@@ -1,10 +1,13 @@
+import { useEffect, useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
   Award,
   BookOpen,
   BriefcaseBusiness,
   Braces,
+  CalendarClock,
   CheckCircle2,
+  ChevronRight,
   Code2,
   Cpu,
   Database,
@@ -16,9 +19,12 @@ import {
   Mail,
   MapPin,
   MessageSquareText,
+  MessageCircle,
+  PhoneCall,
   Rocket,
   Send,
   Server,
+  ShieldCheck,
   Sparkles,
   TerminalSquare,
 } from "lucide-react";
@@ -30,6 +36,7 @@ const avatarUrl = "/deepak-dev-avatar.png";
 const emailAddress = "deepakkece21@gmail.com";
 const siteUrl = "https://deepakfrontend.github.io/";
 const formEndpoint = `https://formsubmit.co/${emailAddress}`;
+const contactSuccessUrl = `${siteUrl}#thank-you`;
 
 const techRail = ["React", "TypeScript", "Node.js", "MongoDB", "REST APIs", "CI/CD", "JavaScript", "Express"];
 
@@ -65,6 +72,7 @@ const skillGroups = [
 
 const projects = [
   {
+    slug: "skillbuiltco",
     title: "Skillbuiltco",
     eyebrow: "MERN video learning platform",
     description:
@@ -75,6 +83,7 @@ const projects = [
     highlight: "Secure admin management",
   },
   {
+    slug: "preproute",
     title: "PrepRoute Frontend",
     eyebrow: "TypeScript frontend",
     description:
@@ -85,6 +94,7 @@ const projects = [
     highlight: "Updated in 2026",
   },
   {
+    slug: "weather-app",
     title: "Weather Web Application",
     eyebrow: "OpenWeatherMap API app",
     description:
@@ -94,6 +104,7 @@ const projects = [
     highlight: "Real-time weather data",
   },
   {
+    slug: "currency-converter",
     title: "Currency Converter",
     eyebrow: "Exchange-rate API utility",
     description:
@@ -103,6 +114,7 @@ const projects = [
     highlight: "Live conversion flow",
   },
   {
+    slug: "todo",
     title: "Todo",
     eyebrow: "Task management UI",
     description:
@@ -110,6 +122,48 @@ const projects = [
     tech: ["HTML", "CSS", "JavaScript", "DOM"],
     github: "https://github.com/Deepakfrontend/Todo",
     highlight: "DOM interaction practice",
+  },
+];
+
+const projectDetails = [
+  {
+    slug: "skillbuiltco",
+    title: "Skillbuiltco",
+    label: "Project detail page",
+    summary:
+      "A MERN product foundation for educational video content, admin-managed categories, and secure platform operations.",
+    problem: "The platform needed content organization, protected admin actions, and a frontend that could scale beyond a demo.",
+    approach:
+      "Structured reusable React sections, connected backend-driven content flows, and kept deployment concerns visible from the beginning.",
+    result: "A usable learning platform base with live hosting, content management direction, and a clearer path for future product features.",
+    highlights: ["Admin-focused workflow", "MongoDB-backed content", "React delivery", "Cloud deployment"],
+    links: { live: "https://skillbuiltco-frontend.netlify.app/", code: "https://github.com/Deepakfrontend/skillbuiltco-frontend" },
+  },
+  {
+    slug: "preproute",
+    title: "PrepRoute Frontend",
+    label: "Project detail page",
+    summary:
+      "A TypeScript React frontend shaped around maintainable screens, cleaner routing, and deployment-ready structure.",
+    problem: "The project needed a frontend that would stay understandable as more pages and product flows were added.",
+    approach:
+      "Organized the interface with TypeScript-friendly component patterns, route-level thinking, and a production deployment workflow.",
+    result: "A live Vercel frontend that is easier to extend with new pages, dashboards, and API-connected experiences.",
+    highlights: ["TypeScript frontend", "Vercel deployment", "Route-based structure", "Scalable UI"],
+    links: { live: "https://prep-route-frontend.vercel.app", code: "https://github.com/Deepakfrontend/PrepRoute-Frontend" },
+  },
+  {
+    slug: "weather-app",
+    title: "Weather Web Application",
+    label: "Project detail page",
+    summary:
+      "A browser weather utility focused on city search, API data states, and simple responsive interaction.",
+    problem: "Weather lookups needed to feel fast while handling loading, valid city results, and failed searches clearly.",
+    approach:
+      "Integrated OpenWeatherMap API calls, dynamic result rendering, responsive layout states, and straightforward error handling.",
+    result: "A practical API project that demonstrates fetch logic, real-time data display, and user-friendly feedback.",
+    highlights: ["REST API fetch", "Search states", "Responsive UI", "Error handling"],
+    links: { code: "https://github.com/Deepakfrontend/weather-app" },
   },
 ];
 
@@ -229,13 +283,46 @@ const trustNotes = [
   },
 ];
 
+const faqs = [
+  {
+    question: "Where do form submissions go?",
+    answer:
+      "They arrive directly in my email inbox at deepakkece21@gmail.com through FormSubmit. On the first real submission, FormSubmit may send me one confirmation email to activate the address.",
+  },
+  {
+    question: "How can someone request a WhatsApp or phone call?",
+    answer:
+      "They can choose the WhatsApp/call back option in the form and add their number in the phone field. I will receive that number with the project inquiry email.",
+  },
+  {
+    question: "What do I need before starting a freelance project?",
+    answer:
+      "A short brief, reference links, required pages or features, preferred timeline, and any content or brand assets you already have.",
+  },
+  {
+    question: "How does payment usually work?",
+    answer:
+      "For small projects, a simple milestone split works well: an advance to start, then the remaining payment before final handoff or deployment.",
+  },
+  {
+    question: "Do you provide support after delivery?",
+    answer:
+      "Yes. I can include a short support window for fixes, small content updates, deployment help, and handoff questions.",
+  },
+  {
+    question: "Can you work on only frontend or only backend?",
+    answer:
+      "Yes. I can take focused frontend work, API integration, MERN features, bug fixes, redesigns, and deployment support.",
+  },
+];
+
 function ExternalAnchor({
   href,
   children,
   variant = "secondary",
 }: {
   href: string;
-  children: React.ReactNode;
+  children: ReactNode;
   variant?: "primary" | "secondary" | "ghost";
 }) {
   return (
@@ -246,6 +333,27 @@ function ExternalAnchor({
 }
 
 export function App() {
+  const [showSuccess, setShowSuccess] = useState(() => window.location.hash === "#thank-you");
+
+  useEffect(() => {
+    const syncSuccessState = () => setShowSuccess(window.location.hash === "#thank-you");
+
+    syncSuccessState();
+    window.addEventListener("hashchange", syncSuccessState);
+
+    return () => window.removeEventListener("hashchange", syncSuccessState);
+  }, []);
+
+  useEffect(() => {
+    if (!showSuccess) {
+      return;
+    }
+
+    window.requestAnimationFrame(() => {
+      document.getElementById("thank-you")?.scrollIntoView({ block: "start" });
+    });
+  }, [showSuccess]);
+
   return (
     <div className="site-shell">
       <header className="topbar">
@@ -260,6 +368,7 @@ export function App() {
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
           <a href="#freelance">Freelance</a>
+          <a href="#faq">FAQ</a>
           <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -290,7 +399,11 @@ export function App() {
               <div className="hero-actions" aria-label="Profile actions">
                 <a className="button-link primary" href={resumeUrl} download>
                   <Download size={18} aria-hidden="true" />
-                  Resume
+                  Download resume
+                </a>
+                <a className="button-link secondary" href="#freelance">
+                  <PhoneCall size={18} aria-hidden="true" />
+                  Project call
                 </a>
                 <ExternalAnchor href={githubUrl}>
                   <Github size={18} aria-hidden="true" />
@@ -435,12 +548,74 @@ export function App() {
                   ))}
                 </div>
                 <div className="project-links">
+                  <a className="button-link secondary" href={`#project-${project.slug}`}>
+                    <ChevronRight size={17} aria-hidden="true" />
+                    Details
+                  </a>
                   <ExternalAnchor href={project.github} variant="ghost">
                     <Github size={17} aria-hidden="true" />
                     Code
                   </ExternalAnchor>
                   {project.live ? (
                     <ExternalAnchor href={project.live} variant="ghost">
+                      <ExternalLink size={17} aria-hidden="true" />
+                      Live
+                    </ExternalAnchor>
+                  ) : null}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section detail-pages-section" aria-labelledby="project-details-title">
+          <div className="section-heading split-heading">
+            <div>
+              <span className="eyebrow">Project pages</span>
+              <h2 id="project-details-title">Mini case-study pages for selected builds.</h2>
+            </div>
+            <ExternalAnchor href={`${githubUrl}?tab=repositories`} variant="ghost">
+              <Github size={18} aria-hidden="true" />
+              More work
+            </ExternalAnchor>
+          </div>
+          <div className="detail-page-stack">
+            {projectDetails.map((project, index) => (
+              <article className="detail-page-card" id={`project-${project.slug}`} key={project.slug}>
+                <div className="detail-page-intro">
+                  <span>{project.label} 0{index + 1}</span>
+                  <h3>{project.title}</h3>
+                  <p>{project.summary}</p>
+                  <div className="tag-cloud">
+                    {project.highlights.map((highlight) => (
+                      <span key={highlight}>{highlight}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="detail-page-points">
+                  <div>
+                    <ShieldCheck size={19} aria-hidden="true" />
+                    <strong>Problem</strong>
+                    <p>{project.problem}</p>
+                  </div>
+                  <div>
+                    <Rocket size={19} aria-hidden="true" />
+                    <strong>Approach</strong>
+                    <p>{project.approach}</p>
+                  </div>
+                  <div>
+                    <CheckCircle2 size={19} aria-hidden="true" />
+                    <strong>Result</strong>
+                    <p>{project.result}</p>
+                  </div>
+                </div>
+                <div className="project-links detail-actions">
+                  <ExternalAnchor href={project.links.code} variant="ghost">
+                    <Github size={17} aria-hidden="true" />
+                    Code
+                  </ExternalAnchor>
+                  {project.links.live ? (
+                    <ExternalAnchor href={project.links.live} variant="ghost">
                       <ExternalLink size={17} aria-hidden="true" />
                       Live
                     </ExternalAnchor>
@@ -475,11 +650,15 @@ export function App() {
                 <Mail size={18} aria-hidden="true" />
                 {emailAddress}
               </a>
+              <a className="freelance-email whatsapp-cta" href="#freelance">
+                <MessageCircle size={18} aria-hidden="true" />
+                Request WhatsApp/call back
+              </a>
             </div>
 
             <form className="freelance-form" action={formEndpoint} method="POST">
               <input type="hidden" name="_subject" value="New freelance project inquiry from portfolio" />
-              <input type="hidden" name="_next" value={`${siteUrl}#freelance`} />
+              <input type="hidden" name="_next" value={contactSuccessUrl} />
               <input type="hidden" name="_template" value="table" />
               <div className="form-header">
                 <MessageSquareText size={22} aria-hidden="true" />
@@ -497,12 +676,17 @@ export function App() {
                 <input name="email" type="email" placeholder="you@example.com" required />
               </label>
               <label>
+                Phone / WhatsApp
+                <input name="phone" type="tel" placeholder="+91 98765 43210" />
+              </label>
+              <label>
                 Project type
                 <select name="projectType" defaultValue="Portfolio website">
                   <option>Portfolio website</option>
                   <option>Business landing page</option>
                   <option>React frontend</option>
                   <option>MERN web app</option>
+                  <option>WhatsApp/call back</option>
                   <option>Bug fix or redesign</option>
                 </select>
               </label>
@@ -522,6 +706,38 @@ export function App() {
                 First-time submissions may ask me to confirm the FormSubmit email connection once.
               </p>
             </form>
+          </div>
+        </section>
+
+        <section
+          className={`content-section success-section ${showSuccess ? "is-visible" : ""}`}
+          id="thank-you"
+          tabIndex={-1}
+          aria-hidden={!showSuccess}
+          aria-labelledby="thank-you-title"
+        >
+          <div className="success-panel">
+            <div className="success-icon">
+              <CheckCircle2 size={26} aria-hidden="true" />
+            </div>
+            <div>
+              <span className="eyebrow">Inquiry sent</span>
+              <h2 id="thank-you-title">Thanks, your project inquiry has been sent.</h2>
+              <p>
+                The details are delivered to my email inbox through FormSubmit. I will review the brief and reply with
+                the next steps, timeline, and any questions.
+              </p>
+            </div>
+            <div className="success-actions">
+              <a className="button-link primary" href={`mailto:${emailAddress}`}>
+                <Mail size={18} aria-hidden="true" />
+                Email directly
+              </a>
+              <a className="button-link ghost" href={resumeUrl} download>
+                <Download size={18} aria-hidden="true" />
+                Resume
+              </a>
+            </div>
           </div>
         </section>
 
@@ -614,6 +830,30 @@ export function App() {
           </div>
         </section>
 
+        <section className="content-section faq-section" id="faq" aria-labelledby="faq-title">
+          <div className="section-heading split-heading">
+            <div>
+              <span className="eyebrow">FAQ</span>
+              <h2 id="faq-title">Common questions before starting a project.</h2>
+            </div>
+            <a className="button-link ghost" href="#freelance">
+              <CalendarClock size={18} aria-hidden="true" />
+              Start inquiry
+            </a>
+          </div>
+          <div className="faq-list">
+            {faqs.map((item, index) => (
+              <details className="faq-item" key={item.question} open={index === 0}>
+                <summary>
+                  <span>{item.question}</span>
+                  <ChevronRight size={18} aria-hidden="true" />
+                </summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         <section className="content-section timeline-section" id="experience" aria-labelledby="experience-title">
           <div className="section-heading">
             <span className="eyebrow">Background</span>
@@ -685,6 +925,14 @@ export function App() {
             <a className="contact-link" href={`mailto:${emailAddress}`}>
               <Mail size={19} aria-hidden="true" />
               {emailAddress}
+            </a>
+            <a className="button-link primary" href="#freelance">
+              <PhoneCall size={18} aria-hidden="true" />
+              Request call
+            </a>
+            <a className="button-link ghost" href={resumeUrl} download>
+              <Download size={18} aria-hidden="true" />
+              Resume
             </a>
             <ExternalAnchor href={linkedinUrl}>
               <Linkedin size={18} aria-hidden="true" />
