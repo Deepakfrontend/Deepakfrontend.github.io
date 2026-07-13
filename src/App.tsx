@@ -28,6 +28,8 @@ const githubUrl = "https://github.com/Deepakfrontend";
 const linkedinUrl = "https://www.linkedin.com/in/deepakk21ece/";
 const avatarUrl = "/deepak-dev-avatar.png";
 const emailAddress = "deepakkece21@gmail.com";
+const siteUrl = "https://deepakfrontend.github.io/";
+const formEndpoint = `https://formsubmit.co/${emailAddress}`;
 
 const techRail = ["React", "TypeScript", "Node.js", "MongoDB", "REST APIs", "CI/CD", "JavaScript", "Express"];
 
@@ -158,30 +160,74 @@ const freelanceServices = [
   },
 ];
 
-function handleContactSubmit(event: React.FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  const formData = new FormData(event.currentTarget);
-  const name = String(formData.get("name") || "").trim();
-  const senderEmail = String(formData.get("email") || "").trim();
-  const projectType = String(formData.get("projectType") || "").trim();
-  const budget = String(formData.get("budget") || "").trim();
-  const message = String(formData.get("message") || "").trim();
+const packages = [
+  {
+    name: "Starter Portfolio",
+    price: "From Rs. 4,999",
+    timeline: "3-5 days",
+    features: ["One-page portfolio", "Responsive design", "Contact section", "GitHub Pages deployment"],
+  },
+  {
+    name: "Business Landing Page",
+    price: "From Rs. 8,999",
+    timeline: "5-7 days",
+    features: ["Hero and service sections", "Lead capture form", "Smooth animations", "SEO-ready structure"],
+  },
+  {
+    name: "React Frontend Sprint",
+    price: "From Rs. 14,999",
+    timeline: "1-2 weeks",
+    features: ["React components", "API integration", "Dashboard or app screens", "Deployment support"],
+  },
+  {
+    name: "MERN Feature Build",
+    price: "Custom quote",
+    timeline: "Scoped after call",
+    features: ["Node and Express APIs", "MongoDB data model", "Auth or CRUD flows", "Cloud deployment guidance"],
+  },
+];
 
-  const subject = encodeURIComponent(`Freelance project inquiry from ${name || "portfolio visitor"}`);
-  const body = encodeURIComponent(
-    [
-      `Name: ${name}`,
-      `Email: ${senderEmail}`,
-      `Project type: ${projectType}`,
-      `Budget/timeline: ${budget}`,
-      "",
-      "Project details:",
-      message,
-    ].join("\n"),
-  );
+const caseStudies = [
+  {
+    title: "Skillbuiltco",
+    summary: "A MERN learning platform for categorized educational videos and protected admin operations.",
+    challenge: "Create a platform that can manage video content and keep admin actions secure.",
+    solution: "Built React screens, connected the Node/Express backend flow, and handled session-token admin access.",
+    outcome: "A deployed learning product foundation with content management and cloud hosting.",
+    links: { live: "https://skillbuiltco-frontend.netlify.app/", code: "https://github.com/Deepakfrontend/skillbuiltco-frontend" },
+  },
+  {
+    title: "PrepRoute Frontend",
+    summary: "A recent TypeScript frontend project focused on structured flows and production deployment.",
+    challenge: "Shape a frontend experience that stays maintainable as routes and screens grow.",
+    solution: "Used TypeScript and React patterns to organize UI logic, routing, and deployment-ready assets.",
+    outcome: "A live Vercel frontend with a cleaner structure for future features.",
+    links: { live: "https://prep-route-frontend.vercel.app", code: "https://github.com/Deepakfrontend/PrepRoute-Frontend" },
+  },
+  {
+    title: "Weather Web Application",
+    summary: "A city-based weather app using OpenWeatherMap data and responsive browser UI.",
+    challenge: "Make weather lookup feel quick, clear, and usable across many city searches.",
+    solution: "Integrated fetch-based API calls, dynamic result states, and graceful error handling.",
+    outcome: "A practical API project showing real-time data, search, and frontend state handling.",
+    links: { code: "https://github.com/Deepakfrontend/weather-app" },
+  },
+];
 
-  window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
-}
+const trustNotes = [
+  {
+    title: "Clear communication",
+    quote: "You get scope, progress updates, and practical tradeoffs explained in simple language.",
+  },
+  {
+    title: "Reliable delivery",
+    quote: "I focus on responsive layouts, working links, deployable builds, and clean handoff.",
+  },
+  {
+    title: "Client quotes coming soon",
+    quote: "Real testimonials will be added here after freelance deliveries are complete.",
+  },
+];
 
 function ExternalAnchor({
   href,
@@ -431,12 +477,15 @@ export function App() {
               </a>
             </div>
 
-            <form className="freelance-form" onSubmit={handleContactSubmit}>
+            <form className="freelance-form" action={formEndpoint} method="POST">
+              <input type="hidden" name="_subject" value="New freelance project inquiry from portfolio" />
+              <input type="hidden" name="_next" value={`${siteUrl}#freelance`} />
+              <input type="hidden" name="_template" value="table" />
               <div className="form-header">
                 <MessageSquareText size={22} aria-hidden="true" />
                 <div>
                   <strong>Project inquiry</strong>
-                  <span>Share the basics and send it as an email.</span>
+                  <span>Submissions go directly to my email inbox.</span>
                 </div>
               </div>
               <label>
@@ -469,7 +518,99 @@ export function App() {
                 <Send size={18} aria-hidden="true" />
                 Send inquiry
               </button>
+              <p className="form-note">
+                First-time submissions may ask me to confirm the FormSubmit email connection once.
+              </p>
             </form>
+          </div>
+        </section>
+
+        <section className="content-section packages-section" aria-labelledby="packages-title">
+          <div className="section-heading split-heading">
+            <div>
+              <span className="eyebrow">Packages</span>
+              <h2 id="packages-title">Simple project packages for common freelance needs.</h2>
+            </div>
+            <a className="button-link ghost" href="#freelance">
+              <Send size={18} aria-hidden="true" />
+              Request quote
+            </a>
+          </div>
+          <div className="package-grid">
+            {packages.map((item) => (
+              <article className="package-card" key={item.name}>
+                <span>{item.timeline}</span>
+                <h3>{item.name}</h3>
+                <strong>{item.price}</strong>
+                <ul>
+                  {item.features.map((feature) => (
+                    <li key={feature}>
+                      <CheckCircle2 size={16} aria-hidden="true" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section case-study-section" aria-labelledby="case-studies-title">
+          <div className="section-heading">
+            <span className="eyebrow">Case studies</span>
+            <h2 id="case-studies-title">A closer look at selected project decisions.</h2>
+          </div>
+          <div className="case-study-grid">
+            {caseStudies.map((study) => (
+              <article className="case-study-card" key={study.title}>
+                <div className="case-study-head">
+                  <span>{study.title}</span>
+                  <p>{study.summary}</p>
+                </div>
+                <div className="case-study-points">
+                  <div>
+                    <strong>Challenge</strong>
+                    <p>{study.challenge}</p>
+                  </div>
+                  <div>
+                    <strong>Solution</strong>
+                    <p>{study.solution}</p>
+                  </div>
+                  <div>
+                    <strong>Outcome</strong>
+                    <p>{study.outcome}</p>
+                  </div>
+                </div>
+                <div className="project-links">
+                  <ExternalAnchor href={study.links.code} variant="ghost">
+                    <Github size={17} aria-hidden="true" />
+                    Code
+                  </ExternalAnchor>
+                  {study.links.live ? (
+                    <ExternalAnchor href={study.links.live} variant="ghost">
+                      <ExternalLink size={17} aria-hidden="true" />
+                      Live
+                    </ExternalAnchor>
+                  ) : null}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section testimonials-section" aria-labelledby="testimonials-title">
+          <div className="section-heading">
+            <span className="eyebrow">Testimonials</span>
+            <h2 id="testimonials-title">What clients can expect when working with me.</h2>
+          </div>
+          <div className="testimonial-grid">
+            {trustNotes.map((note) => (
+              <article className="testimonial-card" key={note.title}>
+                <Sparkles size={20} aria-hidden="true" />
+                <p>{note.quote}</p>
+                <strong>{note.title}</strong>
+              </article>
+            ))}
           </div>
         </section>
 
