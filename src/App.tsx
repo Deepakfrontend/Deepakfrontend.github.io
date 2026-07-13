@@ -15,7 +15,9 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  MessageSquareText,
   Rocket,
+  Send,
   Server,
   Sparkles,
   TerminalSquare,
@@ -25,6 +27,7 @@ const resumeUrl = "/Kumar_Deepak_Resume.pdf";
 const githubUrl = "https://github.com/Deepakfrontend";
 const linkedinUrl = "https://www.linkedin.com/in/deepakk21ece/";
 const avatarUrl = "/deepak-dev-avatar.png";
+const emailAddress = "deepakkece21@gmail.com";
 
 const techRail = ["React", "TypeScript", "Node.js", "MongoDB", "REST APIs", "CI/CD", "JavaScript", "Express"];
 
@@ -140,6 +143,46 @@ const certifications = [
   "SQL Advanced Skills Certification - HackerRank, September 2020",
 ];
 
+const freelanceServices = [
+  {
+    title: "Portfolio and landing pages",
+    detail: "Responsive, animated pages for personal brands, products, and services.",
+  },
+  {
+    title: "React frontend builds",
+    detail: "Clean interfaces, reusable components, API integration, and deployment support.",
+  },
+  {
+    title: "MERN project work",
+    detail: "Full-stack features with Node.js, Express, MongoDB, authentication, and REST APIs.",
+  },
+];
+
+function handleContactSubmit(event: React.FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  const name = String(formData.get("name") || "").trim();
+  const senderEmail = String(formData.get("email") || "").trim();
+  const projectType = String(formData.get("projectType") || "").trim();
+  const budget = String(formData.get("budget") || "").trim();
+  const message = String(formData.get("message") || "").trim();
+
+  const subject = encodeURIComponent(`Freelance project inquiry from ${name || "portfolio visitor"}`);
+  const body = encodeURIComponent(
+    [
+      `Name: ${name}`,
+      `Email: ${senderEmail}`,
+      `Project type: ${projectType}`,
+      `Budget/timeline: ${budget}`,
+      "",
+      "Project details:",
+      message,
+    ].join("\n"),
+  );
+
+  window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
+}
+
 function ExternalAnchor({
   href,
   children,
@@ -170,6 +213,7 @@ export function App() {
         <nav aria-label="Primary navigation">
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
+          <a href="#freelance">Freelance</a>
           <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -361,6 +405,74 @@ export function App() {
           </div>
         </section>
 
+        <section className="content-section freelance-section" id="freelance" aria-labelledby="freelance-title">
+          <div className="freelance-panel">
+            <div className="freelance-copy">
+              <span className="eyebrow">Freelance</span>
+              <h2 id="freelance-title">Available for freelance web projects.</h2>
+              <p>
+                I take on focused freelance work for founders, students, small businesses, and professionals who need a
+                polished website, React frontend, or MERN feature built with care.
+              </p>
+              <div className="freelance-services" aria-label="Freelance services">
+                {freelanceServices.map((service) => (
+                  <article key={service.title}>
+                    <CheckCircle2 size={18} aria-hidden="true" />
+                    <div>
+                      <h3>{service.title}</h3>
+                      <p>{service.detail}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <a className="freelance-email" href={`mailto:${emailAddress}`}>
+                <Mail size={18} aria-hidden="true" />
+                {emailAddress}
+              </a>
+            </div>
+
+            <form className="freelance-form" onSubmit={handleContactSubmit}>
+              <div className="form-header">
+                <MessageSquareText size={22} aria-hidden="true" />
+                <div>
+                  <strong>Project inquiry</strong>
+                  <span>Share the basics and send it as an email.</span>
+                </div>
+              </div>
+              <label>
+                Name
+                <input name="name" type="text" placeholder="Your name" required />
+              </label>
+              <label>
+                Email
+                <input name="email" type="email" placeholder="you@example.com" required />
+              </label>
+              <label>
+                Project type
+                <select name="projectType" defaultValue="Portfolio website">
+                  <option>Portfolio website</option>
+                  <option>Business landing page</option>
+                  <option>React frontend</option>
+                  <option>MERN web app</option>
+                  <option>Bug fix or redesign</option>
+                </select>
+              </label>
+              <label>
+                Budget or timeline
+                <input name="budget" type="text" placeholder="Example: 1 week, fixed budget" />
+              </label>
+              <label className="full-field">
+                Project details
+                <textarea name="message" placeholder="Tell me what you want to build..." required />
+              </label>
+              <button className="button-link primary" type="submit">
+                <Send size={18} aria-hidden="true" />
+                Send inquiry
+              </button>
+            </form>
+          </div>
+        </section>
+
         <section className="content-section timeline-section" id="experience" aria-labelledby="experience-title">
           <div className="section-heading">
             <span className="eyebrow">Background</span>
@@ -424,13 +536,14 @@ export function App() {
             <h2 id="contact-title">Ready for frontend and full-stack roles.</h2>
             <p>
               Open to opportunities where React, JavaScript, APIs, and clean implementation matter. The resume download
-              includes the complete profile and certification links.
+              includes the complete profile and certification links. I am also available for freelance websites,
+              frontend builds, and MERN project work.
             </p>
           </div>
           <div className="contact-actions">
-            <a className="contact-link" href="mailto:deepakkece21@gmail.com">
+            <a className="contact-link" href={`mailto:${emailAddress}`}>
               <Mail size={19} aria-hidden="true" />
-              deepakkece21@gmail.com
+              {emailAddress}
             </a>
             <ExternalAnchor href={linkedinUrl}>
               <Linkedin size={18} aria-hidden="true" />
