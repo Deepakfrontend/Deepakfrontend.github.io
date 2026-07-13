@@ -163,19 +163,19 @@ const freelanceServices = [
 const packages = [
   {
     name: "Starter Portfolio",
-    price: "From Rs. 4,999",
+    price: "From Rs. 1,999",
     timeline: "3-5 days",
     features: ["One-page portfolio", "Responsive design", "Contact section", "GitHub Pages deployment"],
   },
   {
     name: "Business Landing Page",
-    price: "From Rs. 8,999",
+    price: "From Rs. 3,999",
     timeline: "5-7 days",
     features: ["Hero and service sections", "Lead capture form", "Smooth animations", "SEO-ready structure"],
   },
   {
     name: "React Frontend Sprint",
-    price: "From Rs. 14,999",
+    price: "From Rs. 6,999",
     timeline: "1-2 weeks",
     features: ["React components", "API integration", "Dashboard or app screens", "Deployment support"],
   },
